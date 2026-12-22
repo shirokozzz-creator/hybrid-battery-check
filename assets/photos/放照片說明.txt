@@ -2,6 +2,7 @@
 
 obd_port.jpg     OBD 插座在哪裡（駕駛座往下拍）
 obd_plugged.jpg  接頭插上去的樣子
+me_measuring.jpg 首頁「我們是誰」：你在車上量電池的照片
 
 也可以用 .png。放好之後雙擊「上傳網站.bat」。
 照片裡不要拍到車牌。

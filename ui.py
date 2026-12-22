@@ -29,6 +29,10 @@ html, body, [class*="css"], .stMarkdown, .stMarkdown p, button, input, select {
 .stMarkdown { font-size: inherit; }
 [data-testid="stElementContainer"] { margin: 0 !important; }
 .pad { padding: 0 18px; }
+details summary { list-style: none; cursor: pointer; }
+details summary::-webkit-details-marker { display: none; }
+details .chev { display: inline-block; transition: transform .15s; }
+details[open] .chev { transform: rotate(90deg); }
 div[data-testid="stSelectbox"], div[data-testid="stNumberInput"] { padding: 0 18px; margin-top: 10px; }
 </style>
 """
@@ -39,7 +43,7 @@ def setup():
 
 
 def line_url():
-    return LINE_URL or "/contact"
+    return LINE_URL or "contact"
 
 
 def show_html(s: str):
@@ -53,7 +57,7 @@ def snippet(name: str) -> str:
     url = line_url()
     s = s.replace("@@LINE@@", url)
     if not LINE_URL:
-        s = s.replace('href="/contact" target="_blank"', 'href="/contact" target="_top"')
+        s = s.replace('href="contact" target="_blank"', 'href="contact" target="_self"')
     return s
 
 
