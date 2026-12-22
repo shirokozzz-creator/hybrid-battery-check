@@ -19,7 +19,7 @@ BAT = {"原廠": "原廠電池", "換過": "電池換過", "未確認": "電池�
 ui.show_html("""
 <div style="max-width: 480px; margin: 0 auto; color: #10201C; font-family: 'Noto Sans TC', sans-serif">
   <div style="display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: #10201C; color: #FFFFFF">
-    <a href="./" target="_self" style="color: #FFFFFF; text-decoration: none; font-size: 22px; padding: 6px 10px 6px 4px">‹</a>
+    <a href="./" target="_self" style="color: #FFFFFF; text-decoration: none; font-size: 28px; line-height: 1; padding: 6px 20px 8px 8px; margin: -6px 0 -8px -8px">‹</a>
     <span style="font-weight: 700; font-size: 16px">查同款車</span>
   </div>
   <div style="padding: 22px 18px 6px">

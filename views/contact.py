@@ -3,7 +3,7 @@ import ui
 ui.show_html("""
 <div style="max-width: 480px; margin: 0 auto; font-family: 'Noto Sans TC', sans-serif; color: #10201C">
   <div style="display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: #10201C; color: #FFFFFF">
-    <a href="./" target="_self" style="color: #FFFFFF; text-decoration: none; font-size: 22px; padding: 6px 10px 6px 4px">‹</a>
+    <a href="./" target="_self" style="color: #FFFFFF; text-decoration: none; font-size: 28px; line-height: 1; padding: 6px 20px 8px 8px; margin: -6px 0 -8px -8px">‹</a>
     <span style="font-weight: 700; font-size: 16px">聯絡我們</span>
   </div>
   <div style="padding: 28px 18px; display: flex; flex-direction: column; gap: 12px">
