@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+*.json
+*.db
+*.bak
+*.mp4
+*.mov
+.DS_Store
+Thumbs.db
