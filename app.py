@@ -13,6 +13,7 @@ pages = [
     st.Page("views/guide.py", title="新手教學", url_path="guide"),
     st.Page("views/standard.py", title="我們怎麼判斷", url_path="standard"),
     st.Page("views/lookup.py", title="查同款車", url_path="lookup"),
+    st.Page("views/checks.py", title="我們檢查什麼", url_path="checks"),
     st.Page("views/report_h13.py", title="健檢報告 H13", url_path="report-h13"),
     st.Page("views/contact.py", title="聯絡我們", url_path="contact"),
 ]
