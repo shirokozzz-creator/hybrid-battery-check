@@ -53,7 +53,7 @@ def snippet(name: str) -> str:
     url = line_url()
     s = s.replace("@@LINE@@", url)
     if not LINE_URL:
-        s = s.replace('href="/contact" target="_blank"', 'href="/contact" target="_self"')
+        s = s.replace('href="/contact" target="_blank"', 'href="/contact" target="_top"')
     return s
 
 

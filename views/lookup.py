@@ -19,7 +19,7 @@ BAT = {"原廠": "原廠電池", "換過": "電池換過", "未確認": "電池�
 ui.show_html("""
 <div style="max-width: 480px; margin: 0 auto; color: #10201C; font-family: 'Noto Sans TC', sans-serif">
   <div style="display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: #10201C; color: #FFFFFF">
-    <a href="/" target="_self" style="color: #FFFFFF; text-decoration: none; font-size: 22px; padding: 6px 10px 6px 4px">‹</a>
+    <a href="/" target="_top" style="color: #FFFFFF; text-decoration: none; font-size: 22px; padding: 6px 10px 6px 4px">‹</a>
     <span style="font-weight: 700; font-size: 16px">查同款車</span>
   </div>
   <div style="padding: 22px 18px 6px">
@@ -103,10 +103,10 @@ else:
             html.append(car_rows(sib))
 
 line = ui.line_url()
-target = "_blank" if ui.LINE_URL else "_self"
+target = "_blank" if ui.LINE_URL else "_top"
 html.append(f'''
 <h3 style="margin: 10px 0 0; font-size: 16px; font-weight: 700">下一步</h3>
-<a href="/guide" target="_self" style="display: flex; flex-direction: column; gap: 4px; background: #10201C; color: #FFFFFF; text-decoration: none; border-radius: 14px; padding: 16px 18px">
+<a href="/guide" target="_top" style="display: flex; flex-direction: column; gap: 4px; background: #10201C; color: #FFFFFF; text-decoration: none; border-radius: 14px; padding: 16px 18px">
 <span style="font-size: 17px; font-weight: 900">量你想買的那一台</span>
 <span style="font-size: 13px; color: #C9D6D1">看新手教學，用 Dr. Prius 錄影</span></a>
 <a href="{line}" target="{target}" style="display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #C9D6D1; color: #10201C; text-decoration: none; border-radius: 14px; padding: 14px 16px; font-size: 16px; font-weight: 500"><span>LINE 問這台值不值得看</span><span>›</span></a>
