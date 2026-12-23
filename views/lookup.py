@@ -11,6 +11,7 @@ LEVEL = {
     "健康": ("#1F8A4C", "#E6F4EC", "#155E36"),
     "有衰退跡象": ("#D99A14", "#FFF4DA", "#7A5300"),
     "明顯衰退": ("#C2410C", "#FDEDE6", "#9A3412"),
+    "待複量": ("#8FA39C", "#E4EAE8", "#3B4A46"),
     "鋰電另判": ("#8FA39C", "#E4EAE8", "#3B4A46"),
 }
 OTHER = "其他車款（還沒量過）"
@@ -72,7 +73,7 @@ nimh = df[df["等級"] != "鋰電另判"]
 lo, hi, band_name, (bg, fg, head) = band(km)
 in_band = nimh[(nimh["里程萬"] >= lo) & (nimh["里程萬"] < hi)]
 vc = in_band["等級"].value_counts()
-parts = [f"{lv} {vc[lv]} 台" for lv in ("健康", "有衰退跡象", "明顯衰退") if lv in vc]
+parts = [f"{lv} {vc[lv]} 台" for lv in ("健康", "有衰退跡象", "明顯衰退", "待複量") if lv in vc]
 band_txt = (f"所有車款裡，{band_name}我們量過 {len(in_band)} 台：" + "、".join(parts) + "。") if len(in_band) else ""
 
 html = [f'<div style="max-width: 480px; margin: 0 auto; padding: 18px 18px 0; color: #10201C; font-family: &quot;Noto Sans TC&quot;, sans-serif; display: flex; flex-direction: column; gap: 12px">']
