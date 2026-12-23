@@ -1,3 +1,5 @@
+from datetime import date
+
 import pandas as pd
 import streamlit as st
 
@@ -24,7 +26,7 @@ ui.show_html("""
     <span style="font-weight: 700; font-size: 16px">查同款車</span>
   </div>
   <div style="padding: 22px 18px 6px">
-    <h1 style="margin: 0; font-size: 24px; line-height: 1.35; font-weight: 900">你在看的這款，<br>我們量過的結果</h1>
+    <h1 style="margin: 0; font-size: 24px; line-height: 1.35; font-weight: 900">這款車的大電池，<br>我們量過的結果</h1>
   </div>
 </div>
 """)
@@ -33,7 +35,25 @@ counts = df["車款"].value_counts()
 models = list(counts.index) + [OTHER]
 default = models.index("RAV4 油電（5 代）") if "RAV4 油電（5 代）" in models else 0
 model = st.selectbox("車款", models, index=default)
-km = st.number_input("里程（萬公里）", min_value=0, max_value=60, value=19, step=1)
+this_year = date.today().year
+year = st.selectbox("出廠年", list(range(this_year, 2005, -1)), index=this_year - 2019)
+km = st.number_input("里程（萬公里）", min_value=0, max_value=60, value=15, step=1)
+
+
+def warranty(y, k):
+    """台灣原廠大電池保固：2019 年式起 8 年或 16 萬公里；更早 5 年或 12 萬公里，先到為準。"""
+    years, limit = (8, 16) if y >= 2019 else (5, 12)
+    end = y + years
+    rule = f"{years} 年或 {limit} 萬公里，先到為準"
+    red, yellow, green = ("#FDEDE6", "#9A3412"), ("#FFF4DA", "#7A5300"), ("#E6F4EC", "#155E36")
+    if k > limit or end < this_year:
+        return red, "原廠大電池保固應該已經過了", f"這個年份是 {rule}。過保後大電池有問題要自己付錢，建議量一次，知道現在的狀況。"
+    if k == limit or end == this_year:
+        return yellow, "保固可能剛到期，先查清楚", f"這個年份是 {rule}。請用實際交車日和里程向原廠確認。"
+    if end == this_year + 1 or k >= limit - 2:
+        why = f"{end} 年到期" if end == this_year + 1 else f"離 {limit} 萬公里不遠了"
+        return yellow, f"保固快到了：{why}", f"這個年份是 {rule}。建議到期前量一次，有狀況可以早點回原廠檢查。"
+    return green, "應該還在原廠保固內", f"這個年份是 {rule}，大約到 {end} 年。亮燈或有異常，先回原廠處理。"
 
 
 def pill(level):
@@ -49,7 +69,7 @@ def car_rows(rows, near_id=None):
     for _, r in rows.iterrows():
         hi = r["編號"] == near_id
         note = f'<div style="font-size: 12px; color: #5A6B66; margin-top: 2px">{r["備註"]}</div>' if r["備註"] else ""
-        tag = '<span style="font-size: 11px; color: #0B6B53; margin-left: 6px">最接近你看的</span>' if hi else ""
+        tag = '<span style="font-size: 11px; color: #0B6B53; margin-left: 6px">里程最接近</span>' if hi else ""
         out.append(
             f'<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; '
             f'border-bottom: 1px solid #E4EAE8; background: {"#EEF6F2" if hi else "#FFFFFF"}">'
@@ -78,10 +98,16 @@ band_txt = (f"所有車款裡，{band_name}我們量過 {len(in_band)} 台：" +
 
 html = [f'<div style="max-width: 480px; margin: 0 auto; padding: 18px 18px 0; color: #10201C; font-family: &quot;Noto Sans TC&quot;, sans-serif; display: flex; flex-direction: column; gap: 12px">']
 title = model if model != OTHER else "這款車"
-html.append(f'<h2 style="margin: 0; font-size: 20px; font-weight: 900">{km} 萬公里的 {title}</h2>')
+html.append(f'<h2 style="margin: 0; font-size: 20px; font-weight: 900">{year} 年、{km} 萬公里的 {title}</h2>')
 html.append(f'<div style="background: {bg}; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">'
             f'<b style="font-size: 17px; color: {fg}">{head}</b>'
             f'<span style="font-size: 14px; line-height: 1.6; color: #3B4A46">{band_txt}里程只是參考，同樣里程好壞都有，要量了才知道。</span></div>')
+
+(w_bg, w_fg), w_head, w_txt = warranty(year, km)
+html.append(f'<div style="background: {w_bg}; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">'
+            f'<b style="font-size: 17px; color: {w_fg}">{w_head}</b>'
+            f'<span style="font-size: 14px; line-height: 1.6; color: #3B4A46">{w_txt}</span>'
+            f'<span style="font-size: 12px; line-height: 1.5; color: #5A6B66">粗略估算，實際以原廠查詢為準；營業車或跨年式的車可能不同。</span></div>')
 
 if model == OTHER:
     html.append('<div style="background: #FFFFFF; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.7">'
@@ -108,9 +134,9 @@ target = "_blank" if ui.LINE_URL else "_self"
 html.append(f'''
 <h3 style="margin: 10px 0 0; font-size: 16px; font-weight: 700">下一步</h3>
 <a href="guide" target="_self" style="display: flex; flex-direction: column; gap: 4px; background: #10201C; color: #FFFFFF; text-decoration: none; border-radius: 14px; padding: 16px 18px">
-<span style="font-size: 17px; font-weight: 900">量你想買的那一台</span>
+<span style="font-size: 17px; font-weight: 900">自己量這一台</span>
 <span style="font-size: 13px; color: #C9D6D1">看新手教學，用 Dr. Prius 錄影</span></a>
-<a href="{line}" target="{target}" style="display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #C9D6D1; color: #10201C; text-decoration: none; border-radius: 14px; padding: 14px 16px; font-size: 16px; font-weight: 500"><span>LINE 問這台值不值得看</span><span>›</span></a>
+<a href="{line}" target="{target}" style="display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #C9D6D1; color: #10201C; text-decoration: none; border-radius: 14px; padding: 14px 16px; font-size: 16px; font-weight: 500"><span>LINE 問我們這一台</span><span>›</span></a>
 ''')
 
 chips = "".join(
