@@ -33,10 +33,16 @@ ui.show_html("""
 
 counts = df["車款"].value_counts()
 models = list(counts.index) + [OTHER]
-default = models.index("RAV4 油電（5 代）") if "RAV4 油電（5 代）" in models else 0
+# 首頁按鈕會帶 ?m=rav4 這種代號進來，直接選好車款
+KEYS = {"rav4": "RAV4 油電（5 代）", "prius4": "Prius 4", "es300h": "Lexus ES300h（7 代）",
+        "ct200h": "Lexus CT200h", "cc": "Corolla Cross 油電"}
+want = KEYS.get(st.query_params.get("m", ""), "RAV4 油電（5 代）")
+default = models.index(want) if want in models else 0
+_rows = df[df["車款"] == models[default]]
+def_year = int(_rows["出廠年"].astype(int).median()) if len(_rows) else 2019
 model = st.selectbox("車款", models, index=default)
 this_year = date.today().year
-year = st.selectbox("出廠年", list(range(this_year, 2005, -1)), index=this_year - 2019)
+year = st.selectbox("出廠年", list(range(this_year, 2005, -1)), index=this_year - def_year)
 km = st.number_input("里程（萬公里）", min_value=0, max_value=60, value=15, step=1)
 
 
@@ -85,8 +91,8 @@ def band(k):
     if k < 15:
         return 10, 15, "10–15 萬", ("#FFF4DA", "#7A5300", "建議量一次再買")
     if k < 20:
-        return 15, 20, "15–20 萬", ("#FDEDE6", "#9A3412", "這個里程一定要量")
-    return 20, 999, "20 萬以上", ("#FDEDE6", "#9A3412", "這個里程一定要量")
+        return 15, 20, "15–20 萬", ("#FFF4DA", "#7A5300", "建議量一次再買")
+    return 20, 999, "20 萬以上", ("#FFF4DA", "#7A5300", "里程高，好壞差很多，先量再買")
 
 
 nimh = df[df["等級"] != "鋰電另判"]
@@ -99,16 +105,6 @@ band_txt = (f"所有車款裡，{band_name}我們量過 {len(in_band)} 台：" +
 html = [f'<div style="max-width: 480px; margin: 0 auto; padding: 18px 18px 0; color: #10201C; font-family: &quot;Noto Sans TC&quot;, sans-serif; display: flex; flex-direction: column; gap: 12px">']
 title = model if model != OTHER else "這款車"
 html.append(f'<h2 style="margin: 0; font-size: 20px; font-weight: 900">{year} 年、{km} 萬公里的 {title}</h2>')
-html.append(f'<div style="background: {bg}; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">'
-            f'<b style="font-size: 17px; color: {fg}">{head}</b>'
-            f'<span style="font-size: 14px; line-height: 1.6; color: #3B4A46">{band_txt}里程只是參考，同樣里程好壞都有，要量了才知道。</span></div>')
-
-(w_bg, w_fg), w_head, w_txt = warranty(year, km)
-html.append(f'<div style="background: {w_bg}; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">'
-            f'<b style="font-size: 17px; color: {w_fg}">{w_head}</b>'
-            f'<span style="font-size: 14px; line-height: 1.6; color: #3B4A46">{w_txt}</span>'
-            f'<span style="font-size: 12px; line-height: 1.5; color: #5A6B66">粗略估算，實際以原廠查詢為準；營業車或跨年式的車可能不同。</span></div>')
-
 if model == OTHER:
     html.append('<div style="background: #FFFFFF; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.7">'
                 '這款我們還沒量過，資料不夠，不硬拿別的車來比。可以照新手教學自己量，或' + ui.CONTACT_NAME + '問我們。</div>')
@@ -116,6 +112,13 @@ else:
     rows = df[df["車款"] == model].sort_values("里程萬")
     near = rows.iloc[(rows["里程萬"] - km).abs().argsort().iloc[0]]["編號"]
     n = len(rows)
+    nr = rows[rows["編號"] == near].iloc[0]
+    c, n_bg, n_fg = LEVEL[nr["等級"]]
+    res = "鋰電池，另外判斷" if nr["等級"] == "鋰電另判" else nr["等級"]
+    html.append(f'<div style="background: {n_bg}; border: 2px solid {c}; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px">'
+                f'<span style="font-size: 14px; color: #3B4A46">跟你里程最接近的同款車：約 {nr["里程萬"]} 萬公里</span>'
+                f'<b style="font-size: 24px; line-height: 1.3; color: {n_fg}">大電池：{res}</b>'
+                f'<span style="font-size: 14px; line-height: 1.6; color: #3B4A46">這是別人的車，不代表你那台也一樣。</span></div>')
     html.append(f'<h3 style="margin: 6px 0 0; font-size: 16px; font-weight: 700">我們量過 {n} 台 {model}</h3>')
     html.append(car_rows(rows, near))
     if n == 1:
@@ -128,6 +131,16 @@ else:
             html.append(f'<h3 style="margin: 10px 0 0; font-size: 16px; font-weight: 700">同一套油電系統的其他車</h3>'
                         f'<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5A6B66">{names} 用的是同一套油電系統，可以一起看。</p>')
             html.append(car_rows(sib))
+
+(w_bg, w_fg), w_head, w_txt = warranty(year, km)
+html.append(f'<div style="background: {w_bg}; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">'
+            f'<b style="font-size: 17px; color: {w_fg}">{w_head}</b>'
+            f'<span style="font-size: 14px; line-height: 1.6; color: #3B4A46">{w_txt}</span>'
+            f'<span style="font-size: 12px; line-height: 1.5; color: #5A6B66">粗略估算，實際以原廠查詢為準；營業車或跨年式的車可能不同。</span></div>')
+
+html.append(f'<div style="background: {bg}; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">'
+            f'<b style="font-size: 17px; color: {fg}">{head}</b>'
+            f'<span style="font-size: 14px; line-height: 1.6; color: #3B4A46">{band_txt}里程只是參考，同樣里程好壞都有，要量了才知道。</span></div>')
 
 line = ui.line_url()
 target = "_blank" if ui.LINE_URL else "_self"

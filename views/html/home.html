@@ -1,116 +1,124 @@
+<style>
+.hm{max-width:480px;margin:0 auto;box-sizing:border-box;background:#F3F5F4;color:#10201C;font-family:'Noto Sans TC',sans-serif;display:flex;flex-direction:column}
+.hm *{box-sizing:border-box}
+.hm a{text-decoration:none}
+.hm .top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#10201C;color:#fff;border-bottom:1px solid #23352F;font-weight:700;font-size:16px}
+.hm .top a{color:#7BE0B8;font-size:14px}
+.hm section{padding:36px 20px;display:flex;flex-direction:column;gap:16px}
+.hm .dk{background:#10201C;color:#fff}
+.hm .wh{background:#fff}
+.hm .mt{background:#E6F4EC}
+.hm h1{margin:0;font-size:32px;line-height:1.3;font-weight:900}
+.hm h2{margin:0;font-size:25px;line-height:1.35;font-weight:900}
+.hm p{margin:0;font-size:16px;line-height:1.7}
+.hm .lead{font-size:17px;color:#C9D6D1}
+.hm .lead b{color:#fff}
+.hm .sm{font-size:13px;line-height:1.6;color:#5A6B66}
+.hm .dots{display:grid;grid-template-columns:repeat(13,1fr);gap:6px}
+.hm .dots i{display:block;aspect-ratio:1;border-radius:50%}
+.hm .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#C9D6D1}
+.hm .lg i{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:5px}
+.hm .cta{display:flex;flex-direction:column;align-items:center;gap:2px;background:#7BE0B8;color:#10201C;border-radius:14px;padding:15px 16px;font-size:19px;font-weight:900}
+.hm .cta small{font-size:13px;font-weight:500}
+.hm .qz{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.hm .qz details{background:#F3F5F4;border:2px solid #D5DDDA;border-radius:16px;overflow:hidden}
+.hm .qz summary{padding:16px 14px;display:flex;flex-direction:column;gap:6px}
+.hm .qz .nm{font-size:17px;font-weight:900}
+.hm .qz .km{font-size:28px;font-weight:900;line-height:1.1}
+.hm .qz .km small{font-size:14px;font-weight:500}
+.hm .qz .tap{margin-top:6px;background:#10201C;color:#fff;border-radius:10px;padding:10px 6px;text-align:center;font-size:15px;font-weight:700}
+.hm .qz details[open] .tap{display:none}
+.hm .qz .ans{padding:0 14px 16px;display:flex;flex-direction:column;gap:8px}
+.hm .qz details.ok[open]{border-color:#1F8A4C}
+.hm .qz details.ng[open]{border-color:#C2410C}
+.hm .bars{display:flex;align-items:flex-end;gap:3px;height:46px}
+.hm .bars i{flex:1;display:block}
+.hm .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hm .chips a{background:#fff;color:#10201C;border:1px solid #C9D6D1;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:2px;font-size:16px;font-weight:700}
+.hm .chips small{font-size:13px;font-weight:400;color:#5A6B66}
+.hm .fq{background:#fff;border-radius:14px;padding:16px}
+.hm .fq summary{display:flex;justify-content:space-between;gap:10px;font-size:17px;font-weight:700}
+.hm .fq p{margin-top:10px;color:#3B4A46}
+.hm .fq a{display:inline-block;margin-top:8px;color:#0B6B53;font-size:15px;font-weight:700}
+.hm .way{display:flex;flex-direction:column;gap:4px;border-radius:14px;padding:18px 16px;background:#1B302A;color:#fff}
+.hm .way b{font-size:18px}
+.hm .way span{font-size:14px;line-height:1.55;color:#C9D6D1}
+.hm .way.hot{background:#7BE0B8;color:#10201C}
+.hm .way.hot span{color:#10201C}
+.hm .rep{display:flex;flex-direction:column;gap:12px;background:#F3F5F4;border-radius:16px;padding:18px;color:#10201C}
+.hm .rep .ok{background:#DCFCE7;color:#14532D;border-radius:10px;padding:12px 14px;font-size:18px;font-weight:900}
+.hm .rep .go{color:#0B6B53;font-size:16px;font-weight:700}
+.hm .tr{display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.6}
+</style>
+<div class="hm">
+<div class="top"><span>油電車大電池健檢中心</span><a href="@@LINE@@" target="_blank">@@NAME@@</a></div>
 
+<section class="dk">
+<h1>二手油電車買回來，<br>大電池<span style="color:#7BE0B8">還能撐多久？</span></h1>
+<p class="lead">我們實際量了 25 台。其中 <b>6 台的大電池已經開始變差</b>，儀表板卻<b>一台都沒亮燈</b>。</p>
+<div class="dots" role="img" aria-label="25 台裡 17 台健康、4 台有衰退跡象、2 台明顯衰退、2 台另外判斷">@@DOTS@@</div>
+<div class="lg"><span><i style="background:#3FBF7F"></i>健康 17</span><span><i style="background:#F2B632"></i>有衰退跡象 4</span><span><i style="background:#F0603A"></i>明顯衰退 2</span><span><i style="background:#5F746D"></i>還不能下結論 2</span></div>
+<a class="cta" href="lookup" target="_self">查我這款車的實測結果<small>選車款、年份、里程，順便看保固到期了沒</small></a>
+</section>
 
-<div style="max-width: 480px; margin: 0 auto; box-sizing: border-box; background: #F3F5F4; color: #10201C; font-family: 'Noto Sans TC', sans-serif; display: flex; flex-direction: column">
-  <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: #10201C; color: #FFFFFF; border-bottom: 1px solid #23352F">
-    <span style="font-weight: 700; font-size: 16px">油電車大電池健檢中心</span>
-    <a href="@@LINE@@" target="_blank" style="color: #7BE0B8; text-decoration: none; font-size: 14px; font-weight: 700">@@NAME@@</a>
-  </div>
-  <div style="padding: 40px 20px 40px; background: #10201C; color: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
-    <h1 style="margin: 0; font-size: 32px; line-height: 1.3; font-weight: 900">二手油電車買回來，<br>大電池<span style="color: #7BE0B8">還能撐多久？</span></h1>
-    <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #C9D6D1">年數沒人說得準。<br>但現在有沒有哪一組開始變弱，量得出來。</p>
-    <a href="lookup" target="_self" style="margin-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; background: #7BE0B8; color: #10201C; text-decoration: none; border-radius: 14px; padding: 14px 16px">
-      <span style="font-size: 18px; font-weight: 900">查我這款車的實測結果</span>
-      <span style="font-size: 13px; font-weight: 500">選車款、年份、里程，順便看保固到期了沒</span>
-    </a>
-    <a href="@@LINE@@" target="_blank" style="display: flex; justify-content: center; border: 1.5px solid #7BE0B8; color: #7BE0B8; text-decoration: none; border-radius: 14px; padding: 13px 16px; font-size: 16px; font-weight: 700">@@NAME@@問我們</a>
-  </div>
-  <section style="background: #FFFFFF; color: #10201C; padding: 40px 20px 40px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #0B6B53"><span style="font-size: 12px; border: 1.5px solid #0B6B53; border-radius: 10px; padding: 1px 7px">01</span>關於我們</div>
-<h2 style="margin: 0; font-size: 24px; line-height: 1.35; font-weight: 900">我們是誰</h2>
+<section class="wh">
+<h2>猜猜看，哪一台的<br>大電池已經明顯衰退？</h2>
+<p class="sm" style="font-size:15px">兩台都是我們實際量過的車，兩台都沒亮故障燈。</p>
+<div class="qz">
+<details class="ok"><summary><span class="nm">Prius 4</span><span class="sm">2017 年</span><span class="km">22 萬<small> 公里</small></span><span class="tap">我猜這台</span></summary>
+<div class="ans"><div class="bars" aria-hidden="true">@@BARS_OK@@</div><b style="font-size:19px;color:#155E36">這台很健康</b><span class="sm">車比較舊，前後量了 12 次，還是很整齊。</span></div></details>
+<details class="ng"><summary><span class="nm">RAV4 油電</span><span class="sm">2019 年</span><span class="km">24 萬<small> 公里</small></span><span class="tap">我猜這台</span></summary>
+<div class="ans"><div class="bars" aria-hidden="true">@@BARS_NG@@</div><b style="font-size:19px;color:#9A3412">就是這台</b><span class="sm">車比較新，大電池反而明顯衰退。</span></div></details>
+</div>
+<p><b>看年份、看里程、看燈號，都看不出來。</b>要實際量才知道。</p>
+<p class="sm">長條是示意圖，越整齊越好。</p>
+</section>
+
+<section>
+<h2>你在看哪一台？</h2>
+<div class="chips">
+<a href="lookup?m=rav4" target="_self">RAV4 油電<small>5 台裡 2 台變差</small></a>
+<a href="lookup?m=prius4" target="_self">Prius 4<small>量過 3 台，都健康</small></a>
+<a href="lookup?m=es300h" target="_self">Lexus ES300h<small>3 台裡 2 台變差</small></a>
+<a href="lookup?m=ct200h" target="_self">Lexus CT200h<small>量過 3 台，都健康</small></a>
+<a href="lookup?m=cc" target="_self">Corolla Cross<small>量過 2 台，都健康</small></a>
+<a href="lookup" target="_self">其他車款 ›<small>共 14 款</small></a>
+</div>
+</section>
+
+<section class="mt">
+<h2>買之前，大家最常問</h2>
+<details class="fq" open><summary><span>沒亮故障燈，就沒問題嗎？</span><span class="chev" style="color:#0B6B53">›</span></summary><p>不一定。我們量到開始變差的 6 台，全都還沒亮燈。</p><a href="@@DOCS@@no-warning-light.html" target="_blank">看是哪 6 台 ›</a></details>
+<details class="fq"><summary><span>賣家說大電池換過了，就安全嗎？</span><span class="chev" style="color:#0B6B53">›</span></summary><p>不一定。我們量過 2 台換過的，一台健康，另一台還是明顯衰退。</p><a href="@@DOCS@@replaced-battery.html" target="_blank">看這 2 台 ›</a></details>
+<details class="fq"><summary><span>量完能知道還能用幾年嗎？</span><span class="chev" style="color:#0B6B53">›</span></summary><p>沒有人算得準。我們告訴你的是：<b>現在好不好、有沒有開始變差</b>。</p></details>
+<details class="fq"><summary><span>量電池很難嗎？</span><span class="chev" style="color:#0B6B53">›</span></summary><p>不難。一個小接頭、一支手機，大約 15 分鐘，不用拆車。</p><a href="guide" target="_self">看圖文教學 ›</a></details>
+</section>
+
+<section class="dk">
+<h2>想知道你那台好不好？</h2>
+<a class="way hot" href="@@LINE@@" target="_blank"><b>約在新北，我們幫你量 ›</b><span>假日，一台約 20 分鐘，不拆車，當場跟你說結果</span></a>
+<a class="way" href="guide" target="_self"><b>你自己量，我們幫你看 ›</b><span>照教學錄 8 分鐘，把影片連結留言給我們</span></a>
+<a href="checks" target="_self" style="color:#7BE0B8;font-size:15px;font-weight:700">到場會檢查哪 5 項 ›</a>
+</section>
+
+<section class="wh">
+<h2>量完，你會看到這樣的報告</h2>
+<a class="rep" href="report-h13" target="_self"><span class="sm" style="font-size:14px">範例：Prius 4．22 萬公里</span>
+<span class="ok">大電池健康，沒有發現變弱的地方</span>
+<span style="font-size:15px;line-height:1.6;color:#3B4A46">白話寫，不用懂電池也看得懂。</span>
+<span class="go">打開來看 ›</span></a>
+</section>
+
+<section>
+<h2>我們是誰</h2>
 @@PHOTO_ME@@
-<div style="border-left: 4px solid #7BE0B8; padding: 2px 0 2px 16px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.75">
-<p style="margin: 0">我自己開一台跑了 21 萬公里的 Prius。當初買油電車，最怕的就是大電池，自己完全看不出它好不好。</p>
-<p style="margin: 0">所以我自己學著量，到現在量了 25 台。量越多越確定一件事：<b>不量，真的看不出來。</b></p>
-<p style="margin: 0">「油電車大電池健檢中心」就是把這套方法拿出來，幫想買油電車的人在付錢之前先看清楚。</p>
-</div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
-<div style="background: #F3F5F4; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><b style="font-size: 15px">不賣電池、不修電池</b><span style="font-size: 13px; line-height: 1.5; color: #5A6B66">量到什麼就說什麼</span></div>
-<div style="background: #F3F5F4; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><b style="font-size: 15px">好的壞的都公開</b><span style="font-size: 13px; line-height: 1.5; color: #5A6B66">每台只用編號，不露車牌</span></div>
-<div style="background: #F3F5F4; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><b style="font-size: 15px">說不準的不亂說</b><span style="font-size: 13px; line-height: 1.5; color: #5A6B66">不保證還能用幾年，只說現在的狀況</span></div>
-<div style="background: #F3F5F4; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><b style="font-size: 15px">自己的車也這樣量</b><span style="font-size: 13px; line-height: 1.5; color: #5A6B66">同一台 Prius 量了好幾次</span></div>
-</div>
-  </section>
-  <section style="background: #F3F5F4; color: #10201C; padding: 40px 20px 40px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #0B6B53"><span style="font-size: 12px; border: 1.5px solid #0B6B53; border-radius: 10px; padding: 1px 7px">02</span>真實案例</div>
-<h2 style="margin: 0; font-size: 24px; line-height: 1.35; font-weight: 900">里程差不多，<br>結果完全相反</h2>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
-      <div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; border-top: 5px solid #1F8A4C">
-        <span style="font-size: 13px; color: #5A6B66">Prius 4</span>
-        <span style="font-size: 26px; font-weight: 900; line-height: 1">22 萬<span style="font-size: 14px; font-weight: 500"> 公里</span></span>
-        <div style="display: flex; align-items: flex-end; gap: 3px; height: 44px" aria-hidden="true">
-          <div style="flex: 1; height: 39px; background: #1F8A4C"></div><div style="flex: 1; height: 40px; background: #1F8A4C"></div><div style="flex: 1; height: 39px; background: #1F8A4C"></div><div style="flex: 1; height: 40px; background: #1F8A4C"></div><div style="flex: 1; height: 38px; background: #1F8A4C"></div><div style="flex: 1; height: 40px; background: #1F8A4C"></div><div style="flex: 1; height: 39px; background: #1F8A4C"></div><div style="flex: 1; height: 40px; background: #1F8A4C"></div><div style="flex: 1; height: 39px; background: #1F8A4C"></div>
-        </div>
-        <span style="font-size: 16px; font-weight: 900; color: #155E36">很健康</span>
-        <span style="font-size: 13px; line-height: 1.5; color: #5A6B66">每一組都很整齊</span>
-      </div>
-      <div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; border-top: 5px solid #C2410C">
-        <span style="font-size: 13px; color: #5A6B66">RAV4 油電</span>
-        <span style="font-size: 26px; font-weight: 900; line-height: 1">24 萬<span style="font-size: 14px; font-weight: 500"> 公里</span></span>
-        <div style="display: flex; align-items: flex-end; gap: 3px; height: 44px" aria-hidden="true"><div style="flex: 1; height: 10px; background: #C2410C"></div><div style="flex: 1; height: 23px; background: #C2410C"></div><div style="flex: 1; height: 30px; background: #C2410C"></div><div style="flex: 1; height: 40px; background: #C2410C"></div><div style="flex: 1; height: 30px; background: #C2410C"></div><div style="flex: 1; height: 21px; background: #C2410C"></div><div style="flex: 1; height: 19px; background: #C2410C"></div><div style="flex: 1; height: 21px; background: #C2410C"></div><div style="flex: 1; height: 16px; background: #C2410C"></div><div style="flex: 1; height: 21px; background: #C2410C"></div><div style="flex: 1; height: 7px; background: #C2410C"></div></div>
-        <span style="font-size: 16px; font-weight: 900; color: #9A3412">明顯衰退</span>
-        <span style="font-size: 13px; line-height: 1.5; color: #5A6B66">充電時各組越拉越開，<b>儀表卻還沒亮燈</b></span>
-      </div>
-    </div>
-    
-<p style="margin: 0; font-size: 16px; line-height: 1.7">還有一台只跑 4 萬公里的 Prius 4，量出來跟 22 萬那台一樣整齊。<b>里程看不出好壞。</b></p>
-<p style="margin: 0; font-size: 12px; color: #5A6B66">都是我們實際量的車。長條是示意。</p>
-  </section>
-  <section style="background: #E6F4EC; color: #10201C; padding: 40px 20px 40px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #0B6B53"><span style="font-size: 12px; border: 1.5px solid #0B6B53; border-radius: 10px; padding: 1px 7px">03</span>新手 Q&amp;A</div>
-<h2 style="margin: 0; font-size: 24px; line-height: 1.35; font-weight: 900">第一次買油電車，<br>最常問的 5 件事</h2>
-<details open style="background: #FFFFFF; border-radius: 14px; padding: 16px; box-shadow: 0 1px 0 #CFE6DA">
-      <summary style="display: flex; justify-content: space-between; gap: 10px; font-size: 17px; font-weight: 700"><span>沒亮故障燈，就沒問題嗎？</span><span class="chev" style="color: #0B6B53">›</span></summary>
-      <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.7; color: #3B4A46">不一定。我們量到明顯衰退的 2 台，都還沒亮燈。</p>
-    </details>
-<details style="background: #FFFFFF; border-radius: 14px; padding: 16px; box-shadow: 0 1px 0 #CFE6DA">
-      <summary style="display: flex; justify-content: space-between; gap: 10px; font-size: 17px; font-weight: 700"><span>里程低的就比較好嗎？</span><span class="chev" style="color: #0B6B53">›</span></summary>
-      <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.7; color: #3B4A46">不一定。看上面的例子：22 萬的很健康，24 萬的已經衰退，4 萬的跟 22 萬一樣好。里程只能參考，量了才準。</p>
-    </details>
-<details style="background: #FFFFFF; border-radius: 14px; padding: 16px; box-shadow: 0 1px 0 #CFE6DA">
-      <summary style="display: flex; justify-content: space-between; gap: 10px; font-size: 17px; font-weight: 700"><span>量電池很難嗎？</span><span class="chev" style="color: #0B6B53">›</span></summary>
-      <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.7; color: #3B4A46">不難。一個小接頭、一支手機，大約 15 分鐘，不用拆車。</p>
-    </details>
-<details style="background: #FFFFFF; border-radius: 14px; padding: 16px; box-shadow: 0 1px 0 #CFE6DA">
-      <summary style="display: flex; justify-content: space-between; gap: 10px; font-size: 17px; font-weight: 700"><span>量完能知道還能用幾年嗎？</span><span class="chev" style="color: #0B6B53">›</span></summary>
-      <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.7; color: #3B4A46">沒有人算得出來，原廠也不會說。我們告訴你的是：<b>現在好不好、有沒有開始衰退</b>。</p>
-    </details>
-<details style="background: #FFFFFF; border-radius: 14px; padding: 16px; box-shadow: 0 1px 0 #CFE6DA">
-      <summary style="display: flex; justify-content: space-between; gap: 10px; font-size: 17px; font-weight: 700"><span>我不會量，怎麼辦？</span><span class="chev" style="color: #0B6B53">›</span></summary>
-      <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.7; color: #3B4A46">@@NAME@@跟我們約假日，在新北量，詳細地點再回覆你。</p>
-    </details>
-  </section>
-  <section style="background: #10201C; color: #FFFFFF; padding: 40px 20px 40px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #7BE0B8"><span style="font-size: 12px; border: 1.5px solid #7BE0B8; border-radius: 10px; padding: 1px 7px">04</span>服務</div>
-<h2 style="margin: 0; font-size: 24px; line-height: 1.35; font-weight: 900">我們能幫你做什麼</h2>
-<a href="@@LINE@@" target="_blank" style="display: flex; gap: 14px; align-items: center; background: #7BE0B8; border-radius: 14px; padding: 18px 16px; color: #10201C; text-decoration: none">
-<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #10201C; color: #7BE0B8; font-size: 18px; font-weight: 900; display: flex; align-items: center; justify-content: center">1</span>
-<span style="display: flex; flex-direction: column; gap: 3px"><b style="font-size: 18px">約在新北，我們幫你量</b><span style="font-size: 14px; line-height: 1.5; opacity: .85">@@NAME@@約假日時間，一台約 20 分鐘，當場跟你說結果</span></span></a>
-<a href="guide" target="_self" style="display: flex; gap: 14px; align-items: center; background: #1B302A; border-radius: 14px; padding: 18px 16px; color: #FFFFFF; text-decoration: none">
-<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #7BE0B8; color: #10201C; font-size: 18px; font-weight: 900; display: flex; align-items: center; justify-content: center">2</span>
-<span style="display: flex; flex-direction: column; gap: 3px"><b style="font-size: 18px">你自己量，我們幫你看</b><span style="font-size: 14px; line-height: 1.5; opacity: .85">照教學錄影，把影片連結留言給我們，回你一份報告</span></span></a>
-<div style="background: #1B302A; border-radius: 14px; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px"><b style="font-size: 17px">到場健檢，我們檢查這 5 項</b><div style="display: flex; align-items: center; gap: 10px; font-size: 15px"><span style="flex: none; width: 22px; height: 22px; border-radius: 11px; background: #7BE0B8; color: #10201C; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center">✓</span>故障碼（引擎、油電系統）</div><div style="display: flex; align-items: center; gap: 10px; font-size: 15px"><span style="flex: none; width: 22px; height: 22px; border-radius: 11px; background: #7BE0B8; color: #10201C; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center">✓</span>12V 小電池</div><div style="display: flex; align-items: center; gap: 10px; font-size: 15px"><span style="flex: none; width: 22px; height: 22px; border-radius: 11px; background: #7BE0B8; color: #10201C; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center">✓</span>大電池各組電壓</div><div style="display: flex; align-items: center; gap: 10px; font-size: 15px"><span style="flex: none; width: 22px; height: 22px; border-radius: 11px; background: #7BE0B8; color: #10201C; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center">✓</span>大電池充放電 8–10 分鐘</div><div style="display: flex; align-items: center; gap: 10px; font-size: 15px"><span style="flex: none; width: 22px; height: 22px; border-radius: 11px; background: #7BE0B8; color: #10201C; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center">✓</span>散熱溫差、進氣口</div><span style="font-size: 13px; color: #8FA39C">約 15–20 分鐘．對照國外原廠油電健檢的項目設計</span><a href="checks" target="_self" style="margin-top: 4px; display: flex; justify-content: space-between; align-items: center; color: #7BE0B8; text-decoration: none; font-size: 15px; font-weight: 700"><span>看每一項在查什麼</span><span>›</span></a></div>
-  </section>
-  <section style="background: #FFFFFF; color: #10201C; padding: 40px 20px 40px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #0B6B53"><span style="font-size: 12px; border: 1.5px solid #0B6B53; border-radius: 10px; padding: 1px 7px">05</span>報告</div>
-<h2 style="margin: 0; font-size: 24px; line-height: 1.35; font-weight: 900">量完，你會拿到這份報告</h2>
-<a href="report-h13" target="_self" style="display: flex; flex-direction: column; gap: 12px; background: #F3F5F4; border-radius: 16px; padding: 18px; color: #10201C; text-decoration: none">
-<span style="font-size: 14px; color: #5A6B66">範例：Prius 4．22 萬公里</span>
-<span style="display: flex; align-items: center; gap: 10px; background: #E6F4EC; border-radius: 10px; padding: 12px 14px"><span style="width: 16px; height: 16px; border-radius: 8px; background: #1F8A4C; flex: none"></span><b style="font-size: 18px; color: #155E36">大電池健康</b></span>
-<span style="font-size: 15px; line-height: 1.6; color: #3B4A46">一句話告訴你結果，再告訴你買的時候要注意什麼。</span>
-<span style="font-size: 16px; font-weight: 700; color: #0B6B53">看完整範例 ›</span></a>
-  </section>
-  <section style="background: #F3F5F4; color: #10201C; padding: 40px 20px 40px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #0B6B53"><span style="font-size: 12px; border: 1.5px solid #0B6B53; border-radius: 10px; padding: 1px 7px">06</span>自己量</div>
-<h2 style="margin: 0; font-size: 24px; line-height: 1.35; font-weight: 900">自己量，只要三步</h2>
-<div style="background: #FFFFFF; border-radius: 14px; overflow: hidden"><div style="display: flex; gap: 12px; align-items: center; padding: 16px; border-bottom: 1px solid #E4EAE8; font-size: 16px"><b style="flex: none; width: 28px; height: 28px; border-radius: 14px; background: #10201C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px">1</b>買一個藍牙 OBD 接頭</div><div style="display: flex; gap: 12px; align-items: center; padding: 16px; border-bottom: 1px solid #E4EAE8; font-size: 16px"><b style="flex: none; width: 28px; height: 28px; border-radius: 14px; background: #10201C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px">2</b>手機下載免費 App「Dr. Prius」</div><div style="display: flex; gap: 12px; align-items: center; padding: 16px; font-size: 16px"><b style="flex: none; width: 28px; height: 28px; border-radius: 14px; background: #10201C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px">3</b>插上車子，錄影 8 分鐘</div></div>
-<a href="guide" target="_self" style="display: flex; justify-content: space-between; align-items: center; background: #10201C; color: #FFFFFF; text-decoration: none; border-radius: 14px; padding: 16px; font-size: 16px; font-weight: 700"><span>看圖文教學</span><span>›</span></a>
-  </section>
-  <section style="background: #10201C; color: #FFFFFF; padding: 44px 20px 40px; display: flex; flex-direction: column; gap: 14px; align-items: stretch">
-    <h2 style="margin: 0; font-size: 24px; line-height: 1.35; font-weight: 900; text-align: center">要買的那台，<br>先傳給我們看看</h2>
-    <a href="@@LINE@@" target="_blank" style="display: flex; flex-direction: column; align-items: center; gap: 4px; background: #7BE0B8; color: #10201C; text-decoration: none; border-radius: 16px; padding: 18px">
-      <span style="font-size: 20px; font-weight: 900">@@NAME@@問我們</span>
-      <span style="font-size: 14px">傳車款和里程就好，先免費幫你看</span>
-    </a>
-    <p style="margin: 8px 0 0; font-size: 12px; line-height: 1.6; color: #8FA39C; text-align: center">只看大電池；引擎、變頻器另外檢查。</p>
-  </section>
+<p>我自己開一台跑了 21 萬公里的 Prius。當初買車最怕的就是大電池，自己完全看不出好壞，所以學著量，到現在量了 25 台。</p>
+<div class="tr"><span>✓ <b>不賣電池、不修電池</b>，量到什麼就說什麼</span><span>✓ <b>好的壞的都公開</b>，只用編號，不露車牌</span><span>✓ <b>說不準的不亂說</b>，不保證還能用幾年</span></div>
+</section>
+
+<section class="dk">
+<h2 style="text-align:center">要買的那台，<br>先問一下再付錢</h2>
+<a class="cta" href="@@LINE@@" target="_blank">@@NAME@@問我們<small>寫車款、年份、里程就好，免費</small></a>
+<p style="font-size:12px;color:#8FA39C;text-align:center">只看大電池；引擎、變頻器請另外檢查。</p>
+</section>
 </div>

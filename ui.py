@@ -13,6 +13,9 @@ LINE_URL = ""
 CONTACT_NAME = "留言"
 FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScMO713TKzF-dK6UFoa9Xgi0zomvIUr4lfa6b4hnCEaNwns_Q/viewform"
 
+# 文字版網頁（不會休眠）
+DOCS_URL = "https://shirokozzz-creator.github.io/hybrid-battery-check/"
+
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
