@@ -7,9 +7,11 @@ import streamlit as st
 ROOT = Path(__file__).parent
 
 # ── 設定 ──────────────────────────────────────────────
-# LINE 官方帳號開好之後，把網址貼在這裡（例如 https://lin.ee/xxxxxxx）。
-# 空白的時候，所有 LINE 按鈕會先連到「聯絡我們」頁。
+# LINE 官方帳號還沒開：LINE_URL 留空白，所有聯絡按鈕會連到「留言給我們」頁（裡面是 Google 表單）。
+# 之後開好 LINE：LINE_URL 填 https://lin.ee/xxxxxxx，CONTACT_NAME 改成 "LINE "（後面留一個空格）。
 LINE_URL = ""
+CONTACT_NAME = "留言"
+FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScMO713TKzF-dK6UFoa9Xgi0zomvIUr4lfa6b4hnCEaNwns_Q/viewform"
 
 CSS = """
 <style>
@@ -55,7 +57,7 @@ def show_html(s: str):
 def snippet(name: str) -> str:
     s = (ROOT / "views" / "html" / name).read_text(encoding="utf-8")
     url = line_url()
-    s = s.replace("@@LINE@@", url)
+    s = s.replace("@@LINE@@", url).replace("@@NAME@@", CONTACT_NAME)
     if not LINE_URL:
         s = s.replace('href="contact" target="_blank"', 'href="contact" target="_self"')
     return s

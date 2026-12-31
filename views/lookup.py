@@ -111,7 +111,7 @@ html.append(f'<div style="background: {w_bg}; border-radius: 12px; padding: 14px
 
 if model == OTHER:
     html.append('<div style="background: #FFFFFF; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.7">'
-                '這款我們還沒量過，資料不夠，不硬拿別的車來比。可以照新手教學自己量，或 LINE 問我們。</div>')
+                '這款我們還沒量過，資料不夠，不硬拿別的車來比。可以照新手教學自己量，或' + ui.CONTACT_NAME + '問我們。</div>')
 else:
     rows = df[df["車款"] == model].sort_values("里程萬")
     near = rows.iloc[(rows["里程萬"] - km).abs().argsort().iloc[0]]["編號"]
@@ -136,7 +136,7 @@ html.append(f'''
 <a href="guide" target="_self" style="display: flex; flex-direction: column; gap: 4px; background: #10201C; color: #FFFFFF; text-decoration: none; border-radius: 14px; padding: 16px 18px">
 <span style="font-size: 17px; font-weight: 900">自己量這一台</span>
 <span style="font-size: 13px; color: #C9D6D1">看新手教學，用 Dr. Prius 錄影</span></a>
-<a href="{line}" target="{target}" style="display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #C9D6D1; color: #10201C; text-decoration: none; border-radius: 14px; padding: 14px 16px; font-size: 16px; font-weight: 500"><span>LINE 問我們這一台</span><span>›</span></a>
+<a href="{line}" target="{target}" style="display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #C9D6D1; color: #10201C; text-decoration: none; border-radius: 14px; padding: 14px 16px; font-size: 16px; font-weight: 500"><span>{ui.CONTACT_NAME}問我們這一台</span><span>›</span></a>
 ''')
 
 chips = "".join(
